@@ -4,7 +4,7 @@
  *       その他（data*.js・アイコン等） → キャッシュ優先（オフライン対応）
  */
 
-const CACHE_NAME = 'kampo-support-v7';
+const CACHE_NAME = 'kampo-support-v8';
 const PRECACHE = [
   'index.html', 'manifest.json',
   'data1.js', 'data2.js', 'data3.js', 'data4.js', 'guides.js', 'sho.js', 'fukushin.js', 'shoyaku-data.js', 'shoyaku.js',
@@ -55,7 +55,8 @@ self.addEventListener('fetch', event => {
       caches.match(event.request).then(cached => {
         const networkFetch = fetch(event.request).then(response => {
           if (response && response.status === 200) {
-            caches.open(CACHE_NAME).then(c => c.put(event.request, response.clone()));
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
           }
           return response;
         }).catch(() => null);
